@@ -1,6 +1,9 @@
 package service
 
-import "server/internal/models"
+import (
+	"fmt"
+	"server/internal/models"
+)
 
 type UserService struct{}
 
@@ -10,6 +13,7 @@ func NewUserService() *UserService {
 
 func (s *UserService) GetUser(id string) (*models.User, error) {
 	// mock data for now
+	fmt.Println("from service")
 	return &models.User{
 		ID:   id,
 		Name: "Arpit",

@@ -1,9 +1,10 @@
 package routes
 
 import (
-	"github.com/gofiber/fiber/v2"
 	"server/internal/http/handlers"
 	"server/internal/service"
+
+	"github.com/gofiber/fiber/v2"
 )
 
 func RegisterUserRoutes(
@@ -11,6 +12,8 @@ func RegisterUserRoutes(
 	userService *service.UserService,
 ) {
 	handler := handlers.NewUserHandler(userService)
+	router.Get("/users", handler.GetUsers)
+	router.Post("/users", handler.CreateUser)
 
 	router.Get("/users/:id", handler.GetUser)
 }

@@ -3,15 +3,20 @@ package app
 import (
 	"log"
 
-	"github.com/gofiber/fiber/v2"
+	"server/internal/config"
 	"server/internal/http"
+
+	"github.com/gofiber/fiber/v2"
 )
 
 type App struct {
 	server *fiber.App
+	port   string
+
 }
 
 func New() *App {
+	cfg := config.Load() 
 	app := fiber.New(fiber.Config{
 		Prefork:      false,
 		AppName:     "myapp",
@@ -20,12 +25,15 @@ func New() *App {
 
 	http.SetupRoutes(app)
 
-	return &App{server: app}
+	return &App{
+		server: app,
+		port:   cfg.Port, 
+	}
 }
 
 func (a *App) Start() error {
-	log.Println("server started on :8080")
-	return a.server.Listen(":8080")
+	log.Printf("server started on :%s\n", a.port)
+	return a.server.Listen(":" + a.port)
 }
 
 func (a *App) Stop() {

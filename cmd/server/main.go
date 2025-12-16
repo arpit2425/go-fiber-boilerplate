@@ -7,6 +7,7 @@ import (
 	"os/signal"
 	"server/internal/app"
 	"syscall"
+	"github.com/joho/godotenv"
 )
 
 func main() {
@@ -16,6 +17,9 @@ func main() {
 		syscall.SIGTERM,
 	)
 	defer stop()
+	if err := godotenv.Load(); err != nil {
+		log.Println("no .env file found, using system env")
+	}
 
 	application := app.New()
 

@@ -1,14 +1,19 @@
 package http
 
 import (
-	"server/internal/http/handlers"
-
 	"github.com/gofiber/fiber/v2"
-	// "myapp/internal/http/handlers"
+	"server/internal/http/routes"
+	"server/internal/service"
 )
 
 func SetupRoutes(app *fiber.App) {
 	api := app.Group("/api")
 
-	api.Get("/health", handlers.Health)
+	// initialize services once
+	healthService := service.NewHealthService()
+	userService := service.NewUserService()
+
+	// register domain routes
+	routes.RegisterHealthRoutes(api, healthService)
+	routes.RegisterUserRoutes(api, userService)
 }
